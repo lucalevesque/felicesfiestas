@@ -1,0 +1,747 @@
+[hidden]{display:none!important}
+:root{
+  /* Paleta oficial del proyecto */
+  --cream:#D8C8B8;
+  --holly:#616852;
+  --wine:#78211E;
+  --cinn:#BB9771;
+  --silver:#BEB3AC;
+
+  /* Matices derivados para atmósfera de cuento ilustrado */
+  --paper:#EFE6DB;
+  --paper-deep:#E3D5C5;
+  --ink:#3B1917;
+  --gold:#E8C284;
+  --night-top:#190E10;
+  --night-mid:#2B191A;
+  --night-low:#32372C;
+
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Lora",Georgia,serif;
+  --font-caps:"Cinzel",Georgia,serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--night-top);
+  color:var(--cream);
+  font-family:var(--font-body);
+  min-height:100dvh;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.go{overflow:auto}
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:600;
+  color:var(--cinn);
+  line-height:1.15;
+  margin:.25em 0;
+}
+
+/* Textura sutil de papel de algodón sobre toda la escena */
+#paper-grain{
+  position:fixed;
+  inset:0;
+  z-index:8;
+  pointer-events:none;
+  opacity:.065;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+
+/* ===== Escenario por capas + Parallax ===== */
+#backdrop{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  background:linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 28%, var(--night-low) 43%, var(--silver) 43.4%, var(--cream) 100%);
+}
+#sky-layer{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:48vh;
+  will-change:transform;
+}
+.sky-svg{width:100%;height:100%;display:block}
+.stars circle,.stars path{animation:twinkle 4.5s ease-in-out infinite alternate}
+.stars circle:nth-child(odd){animation-delay:1.6s}
+@keyframes twinkle{from{opacity:.35}to{opacity:.95}}
+
+#hills-layer{
+  position:absolute;
+  top:14vh;left:-3%;right:-3%;
+  height:34vh;
+  transform-origin:50% 100%;
+  will-change:transform;
+}
+.hills-svg{width:100%;height:100%;display:block}
+
+/* Calle de nieve y adoquines con reflejo dorado en perspectiva */
+#ground{
+  position:absolute;
+  inset:41% 0 0 0;
+  background:
+    radial-gradient(ellipse 52% 28% at 50% 4%, rgba(232,194,132,.34), transparent 72%),
+    linear-gradient(180deg, #C7BCB4 0%, var(--cream) 36%, #E5D9CC 100%);
+}
+#ground::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 36% 75% at 50% 35%, rgba(232,194,132,.18), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(120,33,30,.055) 18px 20px),
+    linear-gradient(to bottom, rgba(59,25,23,.12), rgba(59,25,23,.03));
+  clip-path:polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+#runway{height:920vh}
+#stage{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+
+/* ===== Portada estilo libro ilustrado ===== */
+#welcome{
+  position:fixed;
+  inset:0;
+  z-index:6;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:2rem 1.25rem max(8vh, env(safe-area-inset-bottom) + 2rem);
+  background:linear-gradient(180deg, rgba(25,14,16,.18) 0%, rgba(25,14,16,.58) 55%, rgba(25,14,16,.84) 100%);
+  transition:opacity .95s ease;
+}
+#welcome.out{opacity:0;pointer-events:none}
+.cover-card{
+  width:min(92vw, 520px);
+  text-align:center;
+  padding:1.8rem 1.6rem 1.6rem;
+  border-radius:16px 4px 16px 4px;
+  background:linear-gradient(180deg, rgba(35,19,20,.76), rgba(25,14,16,.86));
+  border:1px solid rgba(187,151,113,.45);
+  box-shadow:0 18px 46px rgba(0,0,0,.45), inset 0 0 0 4px rgba(216,200,184,.08);
+  backdrop-filter:blur(6px);
+}
+.cover-kicker{
+  font-family:var(--font-caps);
+  font-size:.72rem;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--cinn);
+  margin:.45rem 0 .25rem;
+}
+#welcome h1{
+  font-size:clamp(2.2rem, 8.2vw, 3.6rem);
+  font-style:italic;
+  font-weight:600;
+  color:var(--paper);
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+  margin:.15rem 0 .5rem;
+}
+#welcome p:not(.cover-kicker){
+  color:var(--cream);
+  font-size:clamp(.95rem, 3.6vw, 1.08rem);
+  line-height:1.55;
+  margin:0 auto 1.2rem;
+  max-width:36ch;
+}
+.cover-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
+
+/* ===== Botones artesanales ===== */
+.btn{
+  font-family:var(--font-caps);
+  font-size:.82rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background:var(--wine);
+  color:var(--paper);
+  border:1.5px solid var(--cinn);
+  border-radius:10px 3px 10px 3px;
+  padding:.78rem 1.35rem;
+  min-height:46px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4rem;
+  box-shadow:0 4px 14px rgba(25,10,10,.28);
+  transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:hover{background:#8B2925;transform:translateY(-1px);box-shadow:0 6px 18px rgba(25,10,10,.36)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(25,14,16,.4);color:var(--cream)}
+.btn.ghost:hover{background:rgba(120,33,30,.55)}
+
+/* ===== HUD discreto y guía de scroll ===== */
+#hud{
+  position:fixed;
+  top:max(14px, env(safe-area-inset-top) + 10px);
+  right:14px;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  padding:.42rem .78rem;
+  border-radius:999px;
+  background:rgba(28,16,17,.74);
+  border:1px solid rgba(187,151,113,.45);
+  color:var(--paper);
+  font-family:var(--font-caps);
+  font-size:.76rem;
+  letter-spacing:.1em;
+  backdrop-filter:blur(5px);
+}
+.hud-star{color:var(--gold)}
+
+#scrollHint{
+  position:fixed;
+  left:50%;
+  bottom:max(18px, env(safe-area-inset-bottom) + 14px);
+  transform:translateX(-50%);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.15rem;
+  padding:.48rem .95rem;
+  border-radius:999px;
+  background:rgba(28,16,17,.72);
+  border:1px solid rgba(187,151,113,.38);
+  color:var(--cream);
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:.98rem;
+  pointer-events:none;
+  transition:opacity .7s ease;
+}
+#scrollHint i{font-style:normal;color:var(--gold);animation:bob 1.8s ease-in-out infinite}
+#scrollHint.gone{opacity:0}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* ===== Casas, faroles y árboles del pueblo ===== */
+.place,.deco{
+  position:absolute;
+  left:0;top:0;
+  padding:0;border:0;background:none;
+  transform-origin:50% 100%;
+  will-change:transform;
+  display:block;
+}
+.place{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.place svg,.deco svg{display:block;overflow:visible}
+
+.win{fill:#3A2722;transition:fill .4s ease}
+.avail .win,.opened .win{fill:url(#win-glow);animation:flick 5.5s ease-in-out infinite alternate}
+.avail svg{filter:brightness(1.03) drop-shadow(0 0 16px rgba(232,194,132,.55))}
+.opened svg{filter:brightness(.96) drop-shadow(0 0 8px rgba(187,151,113,.35))}
+.locked svg{filter:brightness(.58) saturate(.58)}
+
+.mk-lock,.mk-open{display:none}
+.locked .mk-lock{display:inline}
+.opened .mk-open{display:inline}
+
+.place:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+@keyframes flick{from{opacity:1}to{opacity:.82}}
+.smoke{animation:smoke 5.4s linear infinite;opacity:0}
+@keyframes smoke{
+  0%{transform:translate(0,0) scale(.85);opacity:0}
+  15%{opacity:.55}
+  100%{transform:translate(16px,-48px) scale(2.3);opacity:0}
+}
+.lg{animation:flick 4s ease-in-out infinite alternate}
+.bulb{animation:flick 2.4s ease-in-out infinite alternate}
+
+/* ===== Modal y Escenas de los Regalos ===== */
+#modal{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:rgba(20,10,11,.82);
+  backdrop-filter:blur(5px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  animation:fade .35s ease;
+}
+.panel{
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,250,242,.55), transparent 55%),
+    var(--paper);
+  color:var(--ink);
+  width:100%;
+  max-width:540px;
+  max-height:88dvh;
+  overflow:auto;
+  border:1.5px solid var(--cinn);
+  outline:5px solid rgba(120,33,30,.92);
+  outline-offset:-10px;
+  border-radius:16px 4px 16px 4px;
+  padding:2rem 1.6rem 1.5rem;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  animation:rise .45s cubic-bezier(.22,1,.36,1);
+}
+.panel h2,.panel h3,.panel h4{color:var(--wine)}
+.panel p{line-height:1.68;margin:.6rem 0}
+.panel-footer{margin-top:1.25rem;padding-top:.85rem;border-top:1px solid rgba(120,33,30,.16)}
+
+.scene-head{margin-bottom:1rem}
+.scene-day{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:.7rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--holly);
+  margin-bottom:.25rem;
+}
+.scene-head h2{
+  font-size:clamp(1.65rem, 5.5vw, 2.2rem);
+  font-style:italic;
+  margin:.1rem 0 .3rem;
+}
+.orn-div{display:block;margin:.25rem auto;color:var(--cinn)}
+.scene-lead{font-size:.98rem;max-width:44ch;margin:.65rem auto}
+
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{transform:translateY(24px) scale(.97);opacity:0}}
+
+/* Fotografías y marcos artesanales */
+.ph{
+  position:relative;
+  min-height:190px;
+  border:1.5px dashed var(--holly);
+  background:var(--paper-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:var(--holly);
+  font-size:.82rem;
+  margin:.55rem 0;
+  border-radius:4px;
+}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.pic{margin:.8rem auto;max-width:360px;position:relative}
+.pic.polaroid{
+  background:#FAF5EE;
+  padding:12px 12px 38px;
+  transform:rotate(-1.8deg);
+  box-shadow:0 10px 24px rgba(40,18,16,.24);
+  border:1px solid rgba(187,151,113,.4);
+}
+.pic.postal{
+  background:#F8F0E5;
+  padding:12px;
+  border:1px solid var(--cinn);
+  outline:2px solid var(--wine);
+  outline-offset:-6px;
+  box-shadow:0 8px 20px rgba(40,18,16,.2);
+}
+.post-stamp{
+  position:absolute;
+  top:16px;right:16px;
+  z-index:2;
+  width:46px;height:54px;
+  background:var(--wine);
+  color:var(--paper);
+  border:2px dashed var(--paper);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-caps);
+  font-size:.5rem;
+  letter-spacing:.08em;
+  transform:rotate(5deg);
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.post-stamp b{font-size:.75rem;color:var(--gold)}
+.pic.frame{
+  padding:10px;
+  background:linear-gradient(135deg, #CFA97E, #9C7852);
+  border-radius:36px 8px 36px 8px;
+  box-shadow:0 10px 26px rgba(40,18,16,.26);
+}
+.pic.frame .ph{border-radius:26px 4px 26px 4px;margin:0;border:0}
+.pic.tie{
+  transform:rotate(1.6deg);
+  padding:8px;
+  background:#FAF5EE;
+  border:2px solid var(--wine);
+  box-shadow:0 8px 20px rgba(40,18,16,.22);
+}
+
+.album{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.8rem 0}
+.album figure{
+  margin:0;
+  background:#FAF5EE;
+  padding:7px 7px 14px;
+  box-shadow:0 6px 14px rgba(40,18,16,.18);
+  transform:rotate(var(--rot, 0deg));
+}
+.album .ph{min-height:130px;margin:0}
+.album figcaption{font-family:var(--font-display);font-style:italic;font-size:.95rem;margin-top:.35rem;color:var(--wine)}
+
+/* Escena: Canción (vinilo) */
+.vinyl-wrap{margin:.7rem auto;display:flex;justify-content:center}
+.vinyl-svg{animation:spin 14s linear infinite;filter:drop-shadow(0 8px 16px rgba(30,12,12,.25))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-title{font-size:1.5rem;margin:.3rem 0 .1rem}
+.song-artist{font-family:var(--font-caps);font-size:.78rem;letter-spacing:.14em;color:var(--holly);margin:0 0 .9rem}
+
+/* Escenas: Crucigrama y Sudoku */
+.cgrid,.sgrid{display:grid;justify-content:center;gap:3px;margin:1rem auto}
+.cgrid>div{width:36px;height:36px;position:relative;background:#FAF5EE;border:1.5px solid var(--wine);border-radius:3px}
+.cgrid .x{background:none;border:0}
+.cgrid .bad{background:rgba(120,33,30,.18)}
+.cgrid b{position:absolute;font-size:.55rem;left:3px;top:1px;color:var(--holly);font-family:var(--font-caps)}
+.cgrid input{width:100%;height:100%;border:0;background:none;text-align:center;font:600 1.05rem var(--font-caps);color:var(--wine);text-transform:uppercase}
+.clues{text-align:left;font-size:.92rem;background:rgba(216,200,184,.38);padding:.85rem 1rem .85rem 2rem;border-radius:6px;border-left:3px solid var(--cinn)}
+.clues li{margin:.35rem 0}
+.msg{min-height:1.4em;font-style:italic;color:var(--wine);font-weight:500}
+
+.sgrid{grid-template-columns:repeat(4, 62px)}
+.sgrid button{
+  height:62px;font-size:1.7rem;background:#FAF5EE;color:var(--wine);
+  border:1px solid var(--cinn);border-radius:4px;cursor:pointer;transition:background .15s;
+}
+.sgrid .fx{background:rgba(187,151,113,.45)}
+.sgrid .br{border-right:3.5px solid var(--wine)}
+.sgrid .bb{border-bottom:3.5px solid var(--wine)}
+
+/* Escena: Vales y Boleto de Estación */
+.ticket{
+  position:relative;
+  border:2px dashed var(--wine);
+  padding:1.3rem 1.1rem;
+  margin:.75rem 0;
+  background:#FAF4EA;
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(30,12,12,.14);
+}
+.ticket-kicker{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:.66rem;
+  letter-spacing:.2em;
+  color:var(--holly);
+  margin-bottom:.5rem;
+}
+.deco-emblem{font-size:2rem;color:var(--wine);margin:.3rem 0}
+.stub{border-top:2px dotted var(--wine);margin-top:.85rem;padding-top:.6rem;font-family:var(--font-caps);font-size:.82rem;letter-spacing:.12em}
+
+/* Panel especial: Estación / Boleto */
+.panel[data-t=ticket]{
+  background:linear-gradient(180deg, #4E5442, #3A4032);
+  color:var(--paper);
+  outline-color:var(--cinn);
+}
+.panel[data-t=ticket] .scene-day,.panel[data-t=ticket] h2{color:var(--paper)}
+.panel[data-t=ticket] .rail-ticket{background:var(--paper);color:var(--ink)}
+.panel[data-t=ticket] .rail-ticket h3{font-size:1.75rem;color:var(--wine)}
+.rail-phrase{font-style:italic}
+
+/* Escena: 10 notas */
+.notes{display:grid;gap:.75rem;margin:.6rem 0}
+.note{
+  display:grid;
+  grid-template-columns:28px 1fr;
+  gap:.6rem;
+  align-items:start;
+  background:#FAF4EA;
+  padding:.85rem .95rem;
+  text-align:left;
+  border-left:3.5px solid var(--wine);
+  border-radius:3px 8px 8px 3px;
+  box-shadow:0 4px 12px rgba(40,18,16,.12);
+  transform:rotate(var(--r));
+}
+.note-num{
+  font-family:var(--font-caps);
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--wine);
+  background:rgba(187,151,113,.32);
+  width:26px;height:26px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Escena: Cine navideño */
+.panel[data-t=movies]{
+  background:linear-gradient(180deg, #211214, #170C0E);
+  color:var(--cream);
+  outline-color:var(--cinn);
+}
+.panel[data-t=movies] .scene-day{color:var(--cinn)}
+.panel[data-t=movies] h2{color:var(--gold)}
+.marquee-tag{
+  display:inline-block;
+  font-family:var(--font-caps);
+  font-size:.66rem;
+  letter-spacing:.2em;
+  color:var(--gold);
+  border:1px solid rgba(232,194,132,.45);
+  padding:.3rem .75rem;
+  border-radius:4px;
+  margin-bottom:.5rem;
+}
+.movies{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+.movie-card{
+  background:rgba(216,200,184,.08);
+  border:1px solid rgba(187,151,113,.3);
+  border-radius:8px;
+  padding:.55rem;
+  display:flex;flex-direction:column;gap:.3rem;
+}
+.movie-card b{font-family:var(--font-display);font-size:1.1rem;color:var(--paper)}
+.movie-card small{color:var(--silver);font-size:.8rem}
+.poster{min-height:145px;margin:0}
+
+/* Escena: Receta de invierno */
+.recipe-kicker{font-family:var(--font-caps);font-size:.68rem;letter-spacing:.2em;color:var(--holly)}
+.recipe-cols{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  text-align:left;
+  margin-top:.9rem;
+  padding:1rem;
+  background:#FAF4EA;
+  border:1px solid rgba(187,151,113,.55);
+  border-radius:8px;
+}
+.recipe-cols h4{font-family:var(--font-caps);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem}
+.recipe-cols ul,.recipe-cols ol{margin:0;padding-left:1.2rem;font-size:.9rem;line-height:1.55}
+
+/* Escena: Tira de película */
+.filmstrip{
+  background:#231413;
+  padding:14px 12px;
+  border-radius:6px;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 12px, #EFE6DB 12px 20px, transparent 20px 30px),
+    repeating-linear-gradient(90deg, transparent 0 12px, #EFE6DB 12px 20px, transparent 20px 30px);
+  background-size:100% 7px;
+  background-position:0 4px, 0 calc(100% - 4px);
+  background-repeat:no-repeat;
+  margin:.6rem 0;
+}
+.filmstrip .ph{margin:0;border:0}
+
+/* Escena: Poema nocturno con vela y pluma */
+.panel[data-t=poem]{
+  background:linear-gradient(180deg, #1E1113, #140B0C);
+  color:var(--cream);
+  outline-color:var(--cinn);
+}
+.panel[data-t=poem] .scene-day{color:var(--cinn)}
+.panel[data-t=poem] h2{color:var(--gold)}
+.night{padding:.4rem 0}
+.candle{display:flex;justify-content:center;margin-bottom:.4rem}
+.flame{transform-origin:40px 28px;animation:candleFlick 1.9s ease-in-out infinite alternate}
+.candle-halo{animation:flick 2.1s ease-in-out infinite alternate}
+@keyframes candleFlick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.06,.95) rotate(2.5deg)}}
+.quill{display:flex;justify-content:flex-end;margin-top:.5rem;opacity:.9}
+
+/* Papel de carta y poema */
+.paper{
+  background:linear-gradient(180deg, #FAF4EB, #EFE4D4);
+  color:var(--ink);
+  padding:1.45rem 1.35rem;
+  text-align:left;
+  line-height:1.8;
+  border:1px solid var(--cinn);
+  border-radius:4px;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+  animation:rise .7s ease;
+}
+.poem-paper{text-align:center;font-family:var(--font-display);font-size:1.22rem;font-style:italic}
+.letter{font-family:var(--font-display);font-size:1.18rem;line-height:1.75}
+.letter-crest{display:flex;justify-content:center;margin-bottom:.75rem}
+
+/* Escena: Galleta de la fortuna */
+.cookie{
+  cursor:pointer;
+  padding:1rem;
+  transition:transform .55s ease, opacity .4s ease;
+  display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;
+}
+.cookie small{font-family:var(--font-caps);font-size:.7rem;letter-spacing:.14em;color:var(--holly)}
+.cookie.open{transform:scale(.76) rotate(-14deg);opacity:.7}
+.fortune-slip{text-align:center;font-style:italic;margin-top:.6rem}
+
+/* Escena: Sobre final del día 24 */
+.panel[data-t=envelope]{
+  background:linear-gradient(180deg, #4E1614, #2B0C0B);
+  color:var(--paper);
+  outline-color:var(--gold);
+}
+.panel[data-t=envelope] .scene-day{color:var(--cinn)}
+.panel[data-t=envelope] h2{color:var(--gold)}
+.env{
+  position:relative;
+  height:178px;
+  background:linear-gradient(180deg, #78211E, #5C1715);
+  border:1.5px solid var(--cinn);
+  border-radius:8px;
+  margin:1rem 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  cursor:pointer;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+  perspective:600px;
+}
+.flap{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:92px;
+  background:linear-gradient(180deg, #912B27, #78211E);
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  transform-origin:top;
+  transition:transform .85s ease;
+}
+.env-seal{position:relative;z-index:2;transition:transform .4s ease}
+.env-hint{position:relative;z-index:2;font-family:var(--font-caps);font-size:.68rem;letter-spacing:.16em;color:var(--cream);opacity:.85}
+.env.open .flap{transform:rotateX(175deg)}
+.env.open .env-seal{transform:scale(.85)}
+.final-letter{margin-top:1rem}
+
+/* Escena: Casita bloqueada */
+.locked-scene{padding:.6rem 0}
+.locked-emblem{font-size:1.8rem;color:var(--cinn);margin-bottom:.2rem}
+
+iframe{width:100%;height:300px;border:1.5px solid var(--cinn);border-radius:6px;margin:.6rem 0}
+
+/* ===== Responsive iPhone / Móvil ===== */
+@media (max-width:540px){
+  .panel{padding:1.55rem 1.1rem 1.2rem;outline-offset:-7px}
+  .recipe-cols,.movies,.album{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(4, 56px)}
+  .sgrid button{height:56px;font-size:1.5rem}
+  .cgrid>div{width:32px;height:32px}
+  .cover-card{padding:1.4rem 1.1rem}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body *{visibility:hidden}
+  .ticket,.ticket *{visibility:visible}
+  .ticket{position:fixed;inset:24px;box-shadow:none}
+}
+
+/* Fondo ilustrado en portada */
+#welcome {
+  background:
+    linear-gradient(180deg, rgba(25,14,16,.15) 0%, rgba(25,14,16,.45) 55%, rgba(25,14,16,.82) 100%),
+    url("../assets/images/fondo.jpeg") center 48% / cover no-repeat;
+}
+
+/* Fondo atmosférico suave durante el recorrido */
+#backdrop {
+  background: url("../assets/images/fondo.jpeg") center 48% / cover no-repeat;
+}
+#backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(25,14,16,.28), rgba(25,14,16,.72) 85%);
+  backdrop-filter: blur(2.5px);
+  z-index: 1;
+}
+#sky-layer, #hills-layer, #ground {
+  display: none;
+}
+
+.panel p.scene-lead {
+  margin: .65rem auto;
+  text-align: center;
+}
+
+.filmstrip video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 4px;
+  background: #000;
+}
+
+.pic.postal {
+  margin: .8rem auto;
+}
+
+.pic.postal .ph img {
+  object-fit: cover;
+  object-position: center 70%; 
+}
+
+.pic.postal .ph img[src*="foto-navidad-nosotros.jpg"] {
+  object-position: center 40%;
+}
+
+.pic.postal .ph img[src*="palo-pool.jpg"] {
+  object-fit: contain;
+
+}
+
+.movie-card .ph.poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  height: auto;
+}
+
+.movie-card .ph.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pic.frame {
+  max-width: 280px;
+}
+
+.pic.frame .ph {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
+
+.pic.tie {
+  max-width: 260px;
+}
+
+.pic.tie .ph {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
+
+.album .ph {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
+
+.vale .ph:has(img[src*="muerdago"]) {
+  width: 100px;
+  height: 100px;
+  min-height: 0;
+  margin: .6rem auto;
+  border-radius: 6px;
+}
+
+.vale:has(img[src*="muerdago"]) .deco-emblem {
+  display: none;
+}

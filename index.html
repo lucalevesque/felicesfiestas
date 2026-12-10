@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pueblito de Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Shared SVG definitions for cohesive storybook textures & lighting -->
+  <svg id="svg-defs" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="win-glow" cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#FFF0C8"/>
+        <stop offset="55%" stop-color="#E8C284"/>
+        <stop offset="100%" stop-color="#BB9771"/>
+      </radialGradient>
+      <radialGradient id="lamp-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F6D99F" stop-opacity=".62"/>
+        <stop offset="45%" stop-color="#BB9771" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#BB9771" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="tree-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F4D498" stop-opacity=".35"/>
+        <stop offset="60%" stop-color="#BB9771" stop-opacity=".1"/>
+        <stop offset="100%" stop-color="#BB9771" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="snow-shade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#EAE0D5"/>
+        <stop offset="65%" stop-color="#D8C8B8"/>
+        <stop offset="100%" stop-color="#BEB3AC"/>
+      </linearGradient>
+      <linearGradient id="roof-shade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4A211F"/>
+        <stop offset="100%" stop-color="#2E1312"/>
+      </linearGradient>
+      <pattern id="plaster-tex" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 12L12 0M-3 3L3 -3M9 15L15 9" stroke="#1E0E0D" stroke-width=".55" opacity=".18"/>
+        <circle cx="4" cy="4" r=".7" fill="#D8C8B8" opacity=".16"/>
+        <circle cx="10" cy="9" r=".6" fill="#1E0E0D" opacity=".14"/>
+      </pattern>
+      <pattern id="stone-tex" width="20" height="12" patternUnits="userSpaceOnUse">
+        <rect width="20" height="12" fill="#8C837D" opacity=".4"/>
+        <path d="M0 6h20M10 0v6M0 6v6M20 6v6" stroke="#3B2724" stroke-width=".9" opacity=".45"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- Subtle watercolor paper texture overlay -->
+  <div id="paper-grain" aria-hidden="true"></div>
+
+  <!-- Layered illustrated backdrop with parallax -->
+  <div id="backdrop" aria-hidden="true">
+    <div id="sky-layer">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMin slice" class="sky-svg">
+        <defs>
+          <radialGradient id="moon-aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#EFE4D6" stop-opacity=".42"/>
+            <stop offset="35%" stop-color="#BB9771" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#BB9771" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="1080" cy="118" r="145" fill="url(#moon-aura)"/>
+        <path d="M1088 76a42 42 0 1 0 38 60 34 34 0 1 1-38-60z" fill="#EDE2D4" opacity=".92"/>
+        <g class="stars" fill="#EFE4D6">
+          <circle cx="140" cy="72" r="1.4" opacity=".75"/>
+          <circle cx="245" cy="128" r="1.1" opacity=".55"/>
+          <circle cx="330" cy="54" r="1.8" opacity=".85"/>
+          <circle cx="460" cy="98" r="1.2" opacity=".6"/>
+          <circle cx="590" cy="48" r="1.5" opacity=".7"/>
+          <circle cx="675" cy="116" r="1.1" opacity=".5"/>
+          <circle cx="780" cy="64" r="1.7" opacity=".85"/>
+          <circle cx="890" cy="108" r="1.2" opacity=".55"/>
+          <circle cx="965" cy="52" r="1.4" opacity=".75"/>
+          <circle cx="1220" cy="78" r="1.6" opacity=".8"/>
+          <circle cx="1310" cy="134" r="1.2" opacity=".6"/>
+          <circle cx="1380" cy="60" r="1.4" opacity=".7"/>
+          <path d="M518 68l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".75"/>
+          <path d="M842 44l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" opacity=".65"/>
+          <path d="M1248 124l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="hills-layer">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" class="hills-svg">
+        <path d="M0 245 Q190 155 410 215 T880 185 T1260 210 T1440 180 L1440 360 L0 360 Z" fill="#3B3E33" opacity=".62"/>
+        <path d="M0 265 Q240 205 510 250 T1040 220 T1440 255 L1440 360 L0 360 Z" fill="#525747" opacity=".78"/>
+        <path d="M0 268 Q240 210 510 252 T1040 224 T1440 257 L1440 272 Q1040 242 510 268 T0 282 Z" fill="#BEB3AC" opacity=".28"/>
+        <g fill="#2B3025" opacity=".78">
+          <path d="M95 256l12-34 12 34zM118 260l15-42 15 42zM148 258l11-30 11 30z"/>
+          <path d="M310 246l13-36 13 36zM335 250l10-26 10 26z"/>
+          <path d="M1070 236l13-38 13 38zM1094 240l16-46 16 46zM1125 242l11-32 11 32z"/>
+          <path d="M1290 254l14-38 14 38zM1320 258l11-30 11 30z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="ground"></div>
+  </div>
+
+  <canvas id="snow"></canvas>
+
+  <!-- Storybook cover welcome screen -->
+  <section id="welcome">
+    <div class="cover-card">
+      <div class="cover-ornament" aria-hidden="true">
+        <svg viewBox="0 0 180 28" width="160" height="24">
+          <path d="M10 14h62M108 14h62" stroke="#BB9771" stroke-width="1" opacity=".75"/>
+          <path d="M90 4l2.8 7.2L100 14l-7.2 2.8L90 24l-2.8-7.2L80 14l7.2-2.8z" fill="#E8C284"/>
+          <circle cx="72" cy="14" r="2" fill="#BB9771"/>
+          <circle cx="108" cy="14" r="2" fill="#BB9771"/>
+        </svg>
+      </div>
+      <p class="cover-kicker">Cuento de Diciembre</p>
+      <h1 id="wTitle">Bienvenido a nuestro pueblito navideño</h1>
+      <p id="wText"></p>
+      <div class="cover-actions">
+        <button class="btn primary" id="enter">Entrar al pueblo</button>
+        <button class="btn ghost" id="music" hidden>♪ Música</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discreet storybook progress & scroll cue -->
+  <aside id="hud" hidden aria-live="polite">
+    <span class="hud-star" aria-hidden="true">✦</span>
+    <span id="hudCount">0 / 24</span>
+  </aside>
+  <div id="scrollHint" hidden aria-hidden="true">
+    <span>Deslizá para caminar por el pueblo</span>
+    <i>↓</i>
+  </div>
+
+  <div id="runway"></div>
+  <div id="stage"><div id="world"></div></div>
+
+  <!-- Gift scene modal -->
+  <div id="modal" hidden role="dialog" aria-modal="true">
+    <div class="panel">
+      <div id="content"></div>
+      <div class="panel-footer">
+        <button class="btn" id="back">Volver al pueblo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
