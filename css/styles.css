@@ -745,3 +745,148 @@ iframe{width:100%;height:300px;border:1.5px solid var(--cinn);border-radius:6px;
 .vale:has(img[src*="muerdago"]) .deco-emblem {
   display: none;
 }
+
+.booking-box {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+}
+
+.booking-box label {
+  font-size: .85rem;
+  opacity: .85;
+}
+
+.booking-box input[type="datetime-local"] {
+  padding: .45rem .7rem;
+  border: 1px solid #b89f8d;
+  border-radius: 6px;
+  background: #fffdf9;
+  font-family: inherit;
+  color: #3a261f;
+}
+
+.btn-save-dt {
+  padding: .45rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #7a2021;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .85rem;
+}
+
+.dt-msg {
+  font-size: .85rem;
+  margin-top: .2rem;
+  color: #7a2021;
+}
+
+.album .ph:has(img[src*="chat-"]) {
+  aspect-ratio: auto;
+  height: auto;
+  background: #000;
+}
+
+.album .ph img[src*="chat-"] {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.baby-keepsake {
+  margin-top: 1.2rem;
+  padding: 1.1rem .9rem;
+  border: 2px dashed #c8b6a6;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fdfaf5 0%, #f6efe6 100%);
+  animation: fadeUpBaby .6s ease both;
+}
+
+@keyframes fadeUpBaby {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.baby-banner {
+  font-size: 1rem;
+  letter-spacing: .35em;
+  color: #b58e6d;
+  margin-bottom: .9rem;
+  text-align: center;
+}
+
+.baby-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .9rem;
+  margin-bottom: 1.1rem;
+}
+
+.baby-polaroid {
+  position: relative;
+  margin: 0;
+  padding: .45rem .45rem 1.2rem;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(58, 38, 31, .12);
+  transform: rotate(var(--r, 0deg));
+}
+
+.baby-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 46px;
+  height: 14px;
+  background: rgba(212, 185, 150, .55);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.baby-polaroid .ph {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.baby-polaroid .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.baby-video-box {
+  margin-top: .8rem;
+  text-align: center;
+}
+
+.baby-video-frame {
+  padding: .45rem;
+  background: #fff;
+  border: 2px solid #e2d3c2;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(58, 38, 31, .1);
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.baby-video-frame video {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  max-height: 360px;
+  background: #000;
+}
+
+.baby-caption {
+  margin-top: .7rem;
+  font-style: italic;
+  font-size: .95rem;
+  color: #6b4c3b;
+}
