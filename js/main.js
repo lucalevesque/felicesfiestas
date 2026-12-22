@@ -15,7 +15,9 @@ function nowTZ() {
   }).formatToParts(new Date()).forEach(x => p[x.type] = x.value);
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
+
 const isAvail = g => g.n == 24 ? nowTZ() >= g.unlock : (g.n <= CONFIG.availableFromStart || nowTZ() >= g.unlock);
+//const isAvail = () => true;
 
 const status = g => opened.has(g.n) ? "opened" : isAvail(g) ? "avail" : "locked";
 const img = (src, cls = "") => `<div class="ph ${cls}"><img src="${src}" alt="" onerror="this.remove()"><span>📷 ${esc(src.split("/").pop())}</span></div>`;
@@ -145,12 +147,37 @@ scene: g => `<div class="scene-film">
   </div>
   <button class="btn" onclick="window.print()">Imprimir boleto</button>`,
 
-  fortune: g => `<div class="scene-fortune">
+ fortune: g => `<div class="scene-fortune">
     <div id="cookie" class="cookie" role="button" tabindex="0">
       ${SVG_ORN.cookie}
       <small>Tocá para abrir tu predicción</small>
     </div>
-    <div id="slip" class="paper fortune-slip" hidden>${para(g.text)}</div>
+    <div id="slip" class="paper fortune-slip" hidden>
+      <p class="fortune-text">${para(g.text)}</p>
+      ${(g.imgs || g.vid) ? `
+        <div class="baby-keepsake">
+          <div class="baby-banner" aria-hidden="true">☁️ ✦ 🧸 ✦ ☁️</div>
+          ${g.imgs ? `
+            <div class="baby-photos">
+              ${g.imgs.map((src, i) => `
+                <figure class="baby-polaroid" style="--r:${i % 2 ? 2.5 : -2.5}deg">
+                  <span class="baby-tape" aria-hidden="true"></span>
+                  ${img(src)}
+                </figure>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${g.vid ? `
+            <div class="baby-video-box">
+              <div class="baby-video-frame">
+                <video src="${esc(g.vid)}" controls playsinline preload="metadata"></video>
+              </div>
+              ${g.vidCaption ? `<p class="baby-caption">🍼 ${esc(g.vidCaption)} ✨</p>` : ""}
+            </div>
+          ` : ""}
+        </div>
+      ` : ""}
+    </div>
   </div>`,
 
   letter: g => `<div class="paper letter">
@@ -186,7 +213,6 @@ function openGift(g) {
   </header>${R[g.type](g)}`, g);
   render();
 }
-
 function show(html, g) {
   $("#content").innerHTML = html;
   $("#modal").hidden = false;
@@ -196,6 +222,24 @@ function show(html, g) {
   const c = $("#content");
   if (g.type == "cross") initCross(c, g);
   if (g.type == "sudoku") initSudoku(c, g);
+  if (g.booking) {
+    const saved = localStorage.getItem("olcv-cena-fecha") || "";
+    const box = document.createElement("div");
+    box.className = "booking-box";
+    box.innerHTML = `
+      <label for="cenaDt">Elegí fecha y hora:</label>
+      <input type="datetime-local" id="cenaDt" value="${saved}">
+      <button type="button" class="btn-save-dt">Agendar</button>
+      <p class="dt-msg">${saved ? "Agendado para: " + saved.replace("T", " a las ") + " hs" : ""}</p>
+    `;
+    box.querySelector(".btn-save-dt").onclick = () => {
+      const val = box.querySelector("#cenaDt").value;
+      if (!val) return;
+      localStorage.setItem("olcv-cena-fecha", val);
+      box.querySelector(".dt-msg").textContent = "Agendado para: " + val.replace("T", " a las ") + " hs ✨ (¡mandame captura!)";
+    };
+    (c.querySelector(".vale") || c).appendChild(box);
+  }
   const rev = (a, b) => {
     const x = $(a);
     if (!x) return;
