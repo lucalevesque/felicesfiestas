@@ -154,16 +154,47 @@ cortar estrellas.`
   },
   {
     n: 19,
-    title: "Debajo del muérdago...",
+    title: "Abajo del muérdago",
     type: "voucher",
     img: "assets/images/muerdago.jpg",
     head: "¡Muérdago!",
     text: "Te regalo una noche de besos.",
     deco: "🌿"
   },
-  {n:20, title:"Un pequeño video para vos", type:"link", url:"https://mimi.anotherv.art/m/e36hBxmJhd", embed:false, text:""},
-  {n:21, title:"Una aventura pendiente", type:"ticket", dest:"[Destino o experiencia]", phrase:"[Frase romántica]", date:"[Fecha opcional]"},
-  {n:22, title:"Una predicción para nosotros", type:"fortune", text:"[Tu predicción acá]"},
-  {n:23, title:"Lo que significa esta Navidad con vos", type:"letter", text:"[Tu carta completa acá]"},
+  {n:20, title:"Un pequeño video para vos", type:"link", url:"https://mimi.anotherv.art/m/FdbTu2jw4W", embed:false, text:""},
+  {
+    n: 21,
+    title: "Cena para dos",
+    type: "voucher",
+    img: "assets/images/cena.jpg",
+    head: "Vale por una cena cocinada por mí",
+    text: "Elegí qué día y a qué hora tenés libre así lo agendamos.",
+    booking: true
+  },
+  {
+    n: 22,
+    title: "Nuestra primera noche hablando",
+    type: "photo",
+    style: "album",
+    imgs: [
+      { img: "assets/images/chat-1.jpg", cap: "" },
+      { img: "assets/images/chat-2.jpg", cap: "" }
+    ],
+    text: `esa noche no podía dejar de sonreír
+
+fun fact: yo había escrito "hacía mucho no me reía tanto" dos veces y lo borré porque me dio vergüenza, pero me volvió loco que lo dijeras vos con otras palabras. hoy me doy cuenta que ya teníamos conexión desde el primer día.`
+  },
+{
+    n: 23,
+    title: "Una predicción para nosotros",
+    type: "fortune",
+    text: "Puedo predecir que vamos a tener un bebé hermoso al que vamos a llenar de mucho cariño y amor, porque amar es lo que mejor nos sale si estamos juntos.",
+    imgs: [
+      "assets/images/bebe-foto-1.jpg",
+      "assets/images/bebe-foto-2.jpg"
+    ],
+    vid: "assets/images/bebe-video.mp4",
+    vidCaption: "quiero que sea un mini vos, así de adorable"
+  },
   {n:24, title:"Para abrir en Navidad", type:"envelope", text:"[Tu carta final acá]", unlock:"2026-12-25T00:00"}
 ].map(g => ({unlock: day(g.n), ...g}));
