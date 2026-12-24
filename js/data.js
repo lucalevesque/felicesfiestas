@@ -196,5 +196,14 @@ fun fact: yo había escrito "hacía mucho no me reía tanto" dos veces y lo borr
     vid: "assets/images/bebe-video.mp4",
     vidCaption: "quiero que sea un mini vos, así de adorable"
   },
-  {n:24, title:"Para abrir en Navidad", type:"envelope", text:"[Tu carta final acá]", unlock:"2026-12-25T00:00"}
+  {
+    n: 24,
+    title: "Para abrir en Navidad",
+    type: "envelope",
+    img: "assets/images/anillo.jpg",
+    text: `Solo me queda agradecerte por llegar hasta acá, por elegirme estos últimos 24 días y desde que nos conocimos. Gracias por alegrarme la vida de la mejor forma posible, despertando en mí el amor y la felicidad. Quizá nunca sea posible explicarte cómo me cambiaste la vida, pero me conformo con poder darte la misma sensación.
+
+No te asustes con este regalito: no es la propuesta, pero existe algo que se llama anillo de promesa; quería regalártelo porque es como comprometerse a comprometerse, y vos merecés todos los anillos posibles. Esta noche buena brindo por nosotros y por la sonrisa que me pusiste en la cara desde que apareciste. Te amo con mi vida entera, loca e inmensamente. Feliz Navidad, amor de mi vidaa. Que tengas felices fiestas y una feliz vida.`,
+    unlock: "2026-12-25T00:00"
+  }
 ].map(g => ({unlock: day(g.n), ...g}));
