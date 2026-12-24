@@ -16,8 +16,8 @@ function nowTZ() {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
-//const isAvail = g => g.n == 24 ? nowTZ() >= g.unlock : (g.n <= CONFIG.availableFromStart || nowTZ() >= g.unlock);
-const isAvail = () => true;
+const isAvail = g => g.n == 24 ? nowTZ() >= g.unlock : (g.n <= CONFIG.availableFromStart || nowTZ() >= g.unlock);
+//{const isAvail = () => true;
 
 const status = g => opened.has(g.n) ? "opened" : isAvail(g) ? "avail" : "locked";
 const img = (src, cls = "") => `<div class="ph ${cls}"><img src="${src}" alt="" onerror="this.remove()"><span>📷 ${esc(src.split("/").pop())}</span></div>`;
