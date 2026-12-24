@@ -16,8 +16,8 @@ function nowTZ() {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
-const isAvail = g => g.n == 24 ? nowTZ() >= g.unlock : (g.n <= CONFIG.availableFromStart || nowTZ() >= g.unlock);
-//const isAvail = () => true;
+//const isAvail = g => g.n == 24 ? nowTZ() >= g.unlock : (g.n <= CONFIG.availableFromStart || nowTZ() >= g.unlock);
+const isAvail = () => true;
 
 const status = g => opened.has(g.n) ? "opened" : isAvail(g) ? "avail" : "locked";
 const img = (src, cls = "") => `<div class="ph ${cls}"><img src="${src}" alt="" onerror="this.remove()"><span>📷 ${esc(src.split("/").pop())}</span></div>`;
@@ -185,12 +185,15 @@ scene: g => `<div class="scene-film">
     ${para(g.text)}
   </div>`,
 
-  envelope: g => `<div id="env" class="env" role="button" tabindex="0" aria-label="Abrir sobre de Navidad">
+envelope: g => `<div id="env" class="env" role="button" tabindex="0" aria-label="Abrir sobre de Navidad">
     <div class="flap"></div>
     <div class="env-seal">${SVG_ORN.seal}</div>
     <span class="env-hint">Tocá el sello para abrir</span>
   </div>
-  <div id="fin" class="paper letter final-letter" hidden>${para(g.text)}</div>`
+  <div id="fin" class="paper letter final-letter" hidden>
+    ${para(g.text)}
+    ${g.img ? `<div class="final-ring">${img(g.img)}</div>` : ""}
+  </div>`
 };
 
 function openGift(g) {
